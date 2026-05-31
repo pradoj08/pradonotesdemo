@@ -222,23 +222,7 @@
 
     .top-copy .btn-icon { background: rgba(3, 22, 37, 0.12); border-color: rgba(3, 22, 37, 0.14); }
 
-    .top-demo {
-      border-color: rgba(251, 191, 36, 0.42);
-      background:
-        radial-gradient(circle at 18% 0%, rgba(255, 255, 255, 0.14), transparent 34px),
-        linear-gradient(180deg, rgba(120, 53, 15, 0.72), rgba(31, 41, 55, 0.86));
-      color: #fef3c7;
-    }
-    .top-demo.active {
-      color: #111827;
-      border-color: rgba(251, 191, 36, 0.84);
-      background:
-        radial-gradient(circle at 18% 0%, rgba(255, 255, 255, 0.48), transparent 34px),
-        linear-gradient(135deg, #fde68a, #fbbf24 48%, #f59e0b);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.28), 0 14px 30px rgba(251,191,36,0.28);
-    }
-
-    .top-danger {
+.top-danger {
       color: #fee2e2;
       border-color: rgba(248, 113, 113, 0.42);
       background:
@@ -499,11 +483,11 @@
     }
 
     .draw-canvas {
-      position: fixed;
+      position: absolute;
       top: 0;
       left: 0;
       width: 100%;
-      height: 100%;
+      /* height set by JS to match document height */
       z-index: 45;
       pointer-events: none;
       touch-action: none;
@@ -4177,12 +4161,10 @@
             </div>
           </div>
         </div>
-        <button class="top-action top-demo" id="demoBtn"><span class="btn-icon">▶</span><span class="btn-label">Demo</span></button>
         <button class="top-action top-danger" id="clearBtn"><span class="btn-icon">🗑</span><span class="btn-label">Clear</span></button>
       </div>
     </div>
   </header>
-  <div id="demoBadge" style="display:none;position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:200;background:linear-gradient(90deg,#f97316,#fbbf24);color:#111827;font-size:10px;font-weight:900;letter-spacing:0.12em;text-transform:uppercase;padding:3px 14px 3px 12px;border-radius:0 0 10px 10px;box-shadow:0 4px 14px rgba(249,115,22,0.4);pointer-events:none;">⚡ DEMO MODE — sample article loaded</div>
 
   <canvas id="drawCanvas" class="draw-canvas" aria-hidden="true"></canvas>
   <div class="draw-tools" id="drawTools" aria-hidden="true">
@@ -4573,17 +4555,6 @@
 
     const SAMPLE = `Why the 25-Hour Workweek Is Coming\n\nBy Jordan Alcott \xe2\x80\x94 The Economic Review\n\nFor decades, productivity researchers have gathered in conference halls trading blows over one question: how many hours a week does a knowledge worker actually need to produce their best output? The answer, according to growing evidence from Iceland, Japan, and several Scandinavian trials, is far fewer than the standard forty. The number that keeps appearing in the literature is closer to twenty-five.\n\nThe Iceland trials \xe2\x80\x94 involving more than two thousand five hundred workers across hospitals, schools, and city offices \xe2\x80\x94 found that reducing hours from forty to thirty-five or fewer did not reduce output. In most cases it improved it. Sick days fell. Staff turnover dropped sharply. Workers reported sleeping better and arriving at their desks with more focused energy. The government eventually made the shorter week an option for the majority of its public workforce.\n\nSkeptics point out that Iceland is small, homogenous, and unusually trusting of government-led experiments. They have a point. But similar results have emerged from Microsoft Japan, which reported a forty percent productivity jump after a four-day trial, and from Unilever New Zealand, where output remained constant while employees worked one fewer day per week for a full year.\n\nThe mechanism behind these results is not mysterious. Human attention is a depleting resource. After roughly four to five hours of demanding cognitive work, error rates climb and creative thinking stalls. What most knowledge workers spend the remaining hours of a standard day doing is not deep work \xe2\x80\x94 it is email triage, low-stakes meetings, and the performance of busyness. Cutting those hours removes friction without removing value.\n\nYet most companies remain locked into the forty-hour frame, and the resistance is cultural as much as economic. Managers trained to equate presence with productivity feel exposed when workers are not visibly at their desks. Open-plan offices, time-tracking software, and activity dashboards all encode the same assumption: that time is a reasonable proxy for output. Dismantling that assumption requires not just new scheduling but new metrics \xe2\x80\x94 and new metrics require trust.\n\nThe transition will not be uniform. Industries built on client responsiveness, such as law and finance, face real constraints that manufacturing or software firms do not. A lawyer billing by the hour cannot simply bill twenty-five of them. These sectors will require more creative restructuring \xe2\x80\x94 staggered shifts, shared caseloads, and renegotiated client expectations \xe2\x80\x94 before any reduction in hours becomes viable at scale.\n\nWhere the shift is most likely to happen first is in the technology sector, where output is already measured in shipped features and closed tickets rather than hours logged. Several mid-size software companies have already made the four-day week permanent. Their recruiting pipelines have widened considerably. For companies competing for engineering talent, the shorter week is becoming less an experiment and more a retention strategy.\n\nThe deeper question is whether a society organised around forty hours of paid work per week can absorb a structural shift without fracturing. Pension systems, healthcare contributions, and tax revenues are all calibrated to a labour market where full-time means forty hours. If twenty-five becomes the new standard, those systems will need recalibration \xe2\x80\x94 and that is a political project as much as an economic one.`;
 
-    const DEMO_SUMMARIES = [
-      "Two key findings: Iceland\xe2\x80\x99s 2,500-worker trial showed reduced hours improved rather than hurt output. The recurring number in the research is 25 hours, not 35 or 30.",
-      "Iceland and Microsoft Japan aren\xe2\x80\x99t outliers. Unilever NZ held steady output for a full year on four days. Convergence across industries makes the evidence harder to dismiss.",
-      "The mechanism: deep cognitive work maxes out at 4\xe2\x80\x935 hours. After that, workers are doing email and performative busyness \xe2\x80\x94 not value. Cutting those hours removes friction, not output.",
-      "Cultural resistance is the real blocker. Managers equate presence with productivity. Fixing this requires new metrics, not just new schedules \xe2\x80\x94 and new metrics require trust.",
-      "Law and finance can\xe2\x80\x99t simply cut hours \xe2\x80\x94 billing structures and coverage requirements are built around time. These sectors need renegotiated client expectations before any reduction scales.",
-      "Tech is the beachhead. Output measured in features shipped, not hours logged. Early adopters report wider recruiting pipelines \xe2\x80\x94 the shorter week is becoming a talent retention play.",
-      "Structural risk: pensions, tax, and healthcare are calibrated to 40-hour full-time work. Moving to 25 hours isn\xe2\x80\x99t just a scheduling change \xe2\x80\x94 it\xe2\x80\x99s a political project requiring systemic recalibration.",
-      "The evidence is now strong enough that the conversation has shifted from \xe2\x80\x98whether\xe2\x80\x99 to \xe2\x80\x98how fast\xe2\x80\x99 \xe2\x80\x94 and who gets there first will hold a significant competitive and political advantage."
-    ];
-
     const state = {
       paragraphs: [],
       summaries: [],
@@ -4670,7 +4641,6 @@
       resetVoiceBtn: document.getElementById('resetVoiceBtn'),
       saveVoiceBtn: document.getElementById('saveVoiceBtn'),
       printBtn: document.getElementById('printBtn'),
-      demoBtn: document.getElementById('demoBtn'),
       leftList: document.getElementById('leftList'),
       rightList: document.getElementById('rightList'),
       libraryPage: document.getElementById('libraryPage'),
@@ -5266,8 +5236,8 @@
       const canvas = els.drawCanvas;
       if (!canvas) return;
       const dpr = window.devicePixelRatio || 1;
-      const width = window.innerWidth;
-      const height = window.innerHeight;
+      const width  = document.documentElement.scrollWidth;
+      const height = document.documentElement.scrollHeight;
       let oldImage = null;
 
       if (preserve && canvas.width && canvas.height) {
@@ -5277,17 +5247,17 @@
         oldImage.getContext('2d').drawImage(canvas, 0, 0);
       }
 
-      canvas.style.width = width + 'px';
+      canvas.style.width  = width  + 'px';
       canvas.style.height = height + 'px';
-      canvas.width = Math.floor(width * dpr);
+      canvas.width  = Math.floor(width  * dpr);
       canvas.height = Math.floor(height * dpr);
 
       const ctx = canvas.getContext('2d');
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
-      ctx.lineWidth = parseFloat(document.getElementById('penSizeSlider')?.value || '3.5');
-      ctx.strokeStyle = document.querySelector('#penColors .palette-swatch.active')?.dataset.color || '#fbbf24';
+      ctx.lineCap    = 'round';
+      ctx.lineJoin   = 'round';
+      ctx.lineWidth  = parseFloat(document.getElementById('penSizeSlider')?.value || '3.5');
+      ctx.strokeStyle = document.querySelector('#drawSwatches .palette-swatch.active')?.dataset.color || '#fbbf24';
       drawState.ctx = ctx;
 
       if (oldImage) {
@@ -5381,6 +5351,9 @@
       const ICONS = { pen: '✒️', highlight: '🖍️', hand: '🖐️' };
       const LABELS = { pen: 'Pen', highlight: 'Highlight', hand: 'Hand' };
       let activeMode = null; // null = all off
+
+      // Default to hand mode on load
+      setTimeout(() => setMode('hand'), 0);
 
       // updateColorPanel removed: color panel is now inside the draw dropdown
 
@@ -6461,6 +6434,7 @@
       if (state.activePage === 'highlights') renderHighlightedTextPage();
 
       scheduleAlignHeights();
+      if (drawState.enabled) setTimeout(() => sizeDrawingCanvas(true), 0);
     }
 
     function alignHeights() {
@@ -6749,60 +6723,7 @@
     els.printTopBtn?.addEventListener('click', () => window.print());
     els.sampleBtn.addEventListener('click', () => { setArticleEditorContent(SAMPLE, false); setTimeout(buildParaPreview, 0); });
 
-    let _demoActive = false;
-
-    function loadDemo() {
-      _demoActive = !_demoActive;
-
-      if (!_demoActive) {
-        // Turn demo off — clear everything
-        setArticleEditorContent('', true);
-        state.paragraphs     = [];
-        state.summaries      = [];
-        state.summarySources = [];
-        state.promptModes    = [];
-        state.highlights     = [];
-        state.highlightReport = '';
-        state.removedStack   = [];
-        state.edited.clear();
-        const badge = document.getElementById('demoBadge');
-        if (badge) badge.style.display = 'none';
-        els.demoBtn?.classList.remove('active');
-        els.demoBtn.querySelector('.btn-label').textContent = 'Demo';
-        els.demoBtn.querySelector('.btn-icon').textContent = '▶';
-        render();
-        saveSilent();
-        return;
-      }
-
-      // Load demo article text
-      setArticleEditorContent(SAMPLE, false);
-
-      // Split into paragraphs then attach pre-written summaries
-      setTimeout(() => {
-        const paragraphs = getArticleBlocksFromInput();
-        state.paragraphs     = paragraphs;
-        state.summaries      = paragraphs.map((_, i) => DEMO_SUMMARIES[i] || '');
-        state.summarySources = paragraphs.map((_, i) => DEMO_SUMMARIES[i] ? 'ai' : '');
-        state.promptModes    = paragraphs.map(() => 'universal');
-        state.highlights     = [];
-        state.highlightReport = '';
-        state.removedStack   = [];
-        state.edited.clear();
-
-        const badge = document.getElementById('demoBadge');
-        if (badge) badge.style.display = '';
-        els.demoBtn?.classList.add('active');
-        els.demoBtn.querySelector('.btn-label').textContent = 'Exit Demo';
-        els.demoBtn.querySelector('.btn-icon').textContent = '✕';
-
-        render();
-        saveSilent();
-      }, 50);
-    }
-
-    els.demoBtn?.addEventListener('click', loadDemo);
-    els.clearArticleTextBtn.addEventListener('click', () => {
+        els.clearArticleTextBtn.addEventListener('click', () => {
       setArticleEditorContent('', true);
       setTimeout(buildParaPreview, 0);
       els.articleRichInput?.focus();
@@ -7191,10 +7112,8 @@
       scheduleAlignHeights();
       sizeDrawingCanvas(true);
     });
-    window.addEventListener('scroll', () => {
-      if (drawState.enabled) sizeDrawingCanvas(true);
-    }, { passive: true });
     render();
+    setTimeout(() => sizeDrawingCanvas(false), 100);
     if (window.location.hash === '#files') setLibraryPage(true, false);
     else if (window.location.hash === '#highlighted-text') setHighlightedPage(true, false);
 
