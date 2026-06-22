@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Prado's Reading Tools — Demo</title>
+  <title>Prado's Reading Tools</title>
   <style>
     :root {
       --bg: #030712;
@@ -222,7 +222,7 @@
 
     .top-copy .btn-icon { background: rgba(3, 22, 37, 0.12); border-color: rgba(3, 22, 37, 0.14); }
 
-.top-danger {
+    .top-danger {
       color: #fee2e2;
       border-color: rgba(248, 113, 113, 0.42);
       background:
@@ -483,11 +483,11 @@
     }
 
     .draw-canvas {
-      position: absolute;
+      position: fixed;
       top: 0;
       left: 0;
       width: 100%;
-      /* height set by JS to match document height */
+      height: 100%;
       z-index: 45;
       pointer-events: none;
       touch-action: none;
@@ -496,6 +496,7 @@
     .draw-canvas.active {
       pointer-events: auto;
       cursor: crosshair;
+      z-index: 180;
     }
 
     .draw-tools {
@@ -3579,6 +3580,14 @@
       flex: 1; border: none; min-height: 0;
     }
 
+    /* ── File import buttons ── */
+    .import-btn-row { display: flex; align-items: center; gap: 8px; flex-shrink: 0; margin-bottom: 2px; }
+    .import-btn { display: inline-flex; align-items: center; gap: 5px; padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.07); color: #cbd5e1; font-size: 12px; font-weight: 800; cursor: pointer; transition: background 0.12s; white-space: nowrap; }
+    .import-btn:hover { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.3); }
+    body.light-mode .import-btn { background: rgba(0,0,0,0.05); border-color: rgba(0,0,0,0.16); color: #374151; }
+    body.light-mode .import-btn:hover { background: rgba(0,0,0,0.10); }
+    .import-status { font-size: 11px; color: #38bdf8; font-weight: 700; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
     /* Kill trailing whitespace after last paragraph */
     #leftList { padding-bottom: 4px !important; }
     #leftList > *:last-child { margin-bottom: 0 !important; padding-bottom: 0 !important; }
@@ -4010,21 +4019,517 @@
         font-size: 10px !important;
       }
     }
+
+    /* Prado editorial theme */
+    :root {
+      --bg: #e8e3da;
+      --panel: #18120e;
+      --panel-2: #1d1712;
+      --card: #201913;
+      --card-2: #2b2119;
+      --text: #fff8e8;
+      --muted: #cbbfaa;
+      --line: rgba(255, 248, 232, 0.09);
+      --accent: #c8752a;
+      --accent-2: #e09145;
+      --shadow: 0 18px 38px rgba(20, 15, 11, 0.22);
+      --radius: 10px;
+      --article-text-color: #fff8e8;
+      --note-text-color: #f2dfbd;
+      --note-text-focus-color: #fff2cf;
+      --reader-font-family: Georgia, Cambria, "Times New Roman", serif;
+      --reader-font-size: 19px;
+      --note-font-size: 16px;
+      --reader-letter-spacing: 0;
+    }
+
+    html {
+      background: #e8e3da;
+    }
+
+    body {
+      background: #e8e3da !important;
+      color: #fff8e8 !important;
+      padding: 12px 10px 86px;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 12px 10px auto 10px;
+      height: calc(100vh - 24px);
+      width: min(var(--article-width, 980px), calc(100vw - 20px));
+      max-width: none;
+      margin: 0 auto;
+      border-radius: 11px;
+      background: #18120e;
+      border: 1px solid rgba(255, 248, 232, 0.10);
+      box-shadow: 0 20px 40px rgba(20, 15, 11, 0.24);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    header,
+    main {
+      width: min(var(--article-width, 980px), calc(100vw - 20px));
+      margin: 0 auto;
+      background: #18120e !important;
+      position: relative;
+    }
+
+    header {
+      position: sticky;
+      top: 12px;
+      z-index: 220 !important;
+      padding: 18px 26px !important;
+      border: 1px solid rgba(255, 248, 232, 0.10) !important;
+      border-bottom: 1px solid rgba(255, 248, 232, 0.08) !important;
+      border-radius: 11px 11px 0 0;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+    }
+
+    main {
+      z-index: 1;
+      padding: 0 40px 36px !important;
+      border: 1px solid rgba(255, 248, 232, 0.10);
+      border-top: 0;
+      border-radius: 0 0 11px 11px;
+      min-height: calc(100vh - 98px);
+    }
+
+    .topbar {
+      max-width: none !important;
+      gap: 20px !important;
+    }
+
+    .appearance-dropdown-menu,
+    .draw-dropdown-menu,
+    .input-fancy-menu {
+      z-index: 260 !important;
+    }
+
+    .brand h1 {
+      color: #fff8e8;
+      font-family: Georgia, Cambria, "Times New Roman", serif;
+      font-size: 18px !important;
+      font-style: italic;
+      font-weight: 500;
+      letter-spacing: 0 !important;
+    }
+
+    .brand p,
+    .top-action .btn-icon {
+      display: none !important;
+    }
+
+    header .actions {
+      gap: 18px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+    }
+
+    button,
+    .file-label,
+    .top-action {
+      border-radius: 8px !important;
+      box-shadow: none !important;
+      transform: none !important;
+    }
+
+    .top-action {
+      min-height: 34px !important;
+      padding: 0 3px !important;
+      border: 0 !important;
+      background: transparent !important;
+      color: #e8dfcf !important;
+      font-size: 13px !important;
+      font-weight: 650 !important;
+    }
+
+    .top-action::after {
+      display: none !important;
+    }
+
+    .top-action:hover {
+      color: #f0a04b !important;
+      background: transparent !important;
+      border-color: transparent !important;
+    }
+
+    .top-danger {
+      padding: 0 14px !important;
+      border: 1px solid rgba(200, 117, 42, 0.72) !important;
+      color: #f0a04b !important;
+      background: rgba(200, 117, 42, 0.05) !important;
+    }
+
+    .single-article {
+      width: 100% !important;
+      margin: 0 !important;
+    }
+
+    .pane,
+    .pane.reading-pane,
+    .single-reading-pane {
+      background: transparent !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      overflow: visible !important;
+    }
+
+    .pane-head,
+    .pane.reading-pane .pane-head {
+      min-height: 66px !important;
+      padding: 20px 0 12px !important;
+      background: transparent !important;
+      border: 0 !important;
+      color: #fff8e8 !important;
+    }
+
+    .pane-head h2,
+    .pane.reading-pane .pane-head h2 {
+      color: #fff8e8 !important;
+      font-family: Georgia, Cambria, "Times New Roman", serif;
+      font-size: 24px !important;
+      font-weight: 700 !important;
+      letter-spacing: 0 !important;
+    }
+
+    .pane-head span,
+    .single-reading-pane .pane-head span {
+      color: #cbbfaa !important;
+      font-size: 13px !important;
+      font-weight: 500 !important;
+      text-transform: none !important;
+    }
+
+    .single-reading-pane > .pane-head {
+      display: none !important;
+    }
+
+    .pane.reading-pane .paragraph-list,
+    #leftList {
+      padding: 0 !important;
+      background: transparent !important;
+      gap: 0 !important;
+    }
+
+    #leftList .para-card {
+      padding: 0 0 2px !important;
+    }
+
+    #leftList .para-card:first-child {
+      padding-top: 0 !important;
+    }
+
+    #leftList .para-card + .para-card {
+      padding-top: 0 !important;
+    }
+
+    #leftList .article-text {
+      color: #fff8e8 !important;
+      font-size: var(--reader-font-size, 19px) !important;
+      line-height: 1.66 !important;
+      text-shadow: 0 0 0 transparent !important;
+    }
+
+    .article-text a,
+    #leftList .article-text a,
+    .text-highlight {
+      color: #f0a04b !important;
+      text-decoration-color: rgba(240, 160, 75, 0.76) !important;
+      text-underline-offset: 3px;
+    }
+
+    #leftList .original-control-row {
+      margin: 0 0 2px !important;
+      opacity: 0.9 !important;
+      min-height: 24px !important;
+    }
+
+    #leftList .paragraph-remove-row {
+      min-height: 24px !important;
+    }
+
+    #leftList .paragraph-remove-row {
+      grid-template-columns: minmax(0, 1fr) auto auto !important;
+      gap: 10px !important;
+    }
+
+    #leftList .prompt-mode-select,
+    .pane.reading-pane .prompt-mode-select {
+      height: 26px !important;
+      min-height: 26px !important;
+      max-width: 150px !important;
+      border-radius: 8px !important;
+      border-color: rgba(255, 248, 232, 0.09) !important;
+      background-color: #2a2119 !important;
+      color: #bfb3a1 !important;
+      font-size: 11px !important;
+      font-weight: 600 !important;
+    }
+
+    #leftList .generate-one,
+    #leftList .eeyore-read-btn,
+    #leftList .voice-settings-btn,
+    .inline-copy,
+    .inline-delete {
+      height: 24px !important;
+      min-height: 24px !important;
+      border-radius: 7px !important;
+      background: transparent !important;
+      border-color: transparent !important;
+      color: #9f9486 !important;
+      font-size: 11px !important;
+      font-weight: 600 !important;
+      box-shadow: none !important;
+    }
+
+    #leftList .generate-one:hover,
+    #leftList .eeyore-read-btn:hover,
+    #leftList .voice-settings-btn:hover,
+    .inline-copy:hover,
+    .inline-delete:hover {
+      color: #f0a04b !important;
+      background: rgba(240, 160, 75, 0.08) !important;
+      border-color: rgba(240, 160, 75, 0.18) !important;
+    }
+
+    #leftList .remove-paragraph-btn {
+      width: 30px !important;
+      height: 30px !important;
+      min-width: 30px !important;
+      min-height: 30px !important;
+      padding: 0 !important;
+      border-radius: 999px !important;
+      justify-content: center !important;
+      background: rgba(190, 18, 60, 0.36) !important;
+      border: 1px solid rgba(251, 113, 133, 0.72) !important;
+      color: #ffe4e6 !important;
+      font-size: 19px !important;
+      font-weight: 950 !important;
+      line-height: 1 !important;
+      box-shadow: 0 8px 20px rgba(127, 29, 29, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
+    }
+
+    #leftList .remove-paragraph-btn:hover,
+    #leftList .remove-paragraph-btn:focus-visible {
+      background: #dc2626 !important;
+      border-color: #fecaca !important;
+      color: #ffffff !important;
+      box-shadow: 0 12px 26px rgba(220, 38, 38, 0.36), 0 0 0 3px rgba(254, 202, 202, 0.16) !important;
+    }
+
+    .inline-note {
+      margin: 16px 0 2px 0 !important;
+      padding: 13px 18px !important;
+      border-left: 2px solid #c8752a !important;
+      background: rgba(255, 248, 232, 0.025);
+      border-radius: 0 8px 8px 0;
+    }
+
+    .inline-note::before {
+      content: "NOTE";
+      display: block;
+      margin-bottom: 8px;
+      color: #f0a04b;
+      font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      font-style: normal;
+    }
+
+    .inline-note-text,
+    .inline-note-text[contenteditable="true"] {
+      color: #f2dfbd !important;
+      font-size: var(--note-font-size, 16px) !important;
+      line-height: 1.62 !important;
+      font-style: italic;
+    }
+
+    .inline-note-meta {
+      color: rgba(242, 223, 189, 0.58) !important;
+    }
+
+    .empty {
+      border: 1px dashed rgba(255, 248, 232, 0.16) !important;
+      background: rgba(255, 248, 232, 0.025) !important;
+      color: #cbbfaa !important;
+      border-radius: 8px !important;
+    }
+
+    .empty strong {
+      color: #fff8e8 !important;
+    }
+
+    #bottomControls.bottom-controls {
+      background: rgba(24, 18, 14, 0.94) !important;
+      border-color: rgba(255, 248, 232, 0.10) !important;
+      box-shadow: 0 14px 30px rgba(20, 15, 11, 0.22) !important;
+      opacity: 0.62 !important;
+      transition: opacity 0.16s ease, box-shadow 0.16s ease !important;
+    }
+
+    #bottomControls.bottom-controls:hover,
+    #bottomControls.bottom-controls:focus-within {
+      opacity: 1 !important;
+    }
+
+    #bottomControls .reader-control-pill {
+      background: rgba(255, 248, 232, 0.04) !important;
+      border-color: rgba(255, 248, 232, 0.08) !important;
+    }
+
+    #bottomControls .reader-control-label {
+      color: #b7aa98 !important;
+    }
+
+    #bottomControls .reader-control-value,
+    #bottomControls .article-width-control .reader-control-value {
+      color: #f0a04b !important;
+      background: rgba(200, 117, 42, 0.12) !important;
+      border-color: rgba(200, 117, 42, 0.22) !important;
+    }
+
+    .reader-tools-toggle {
+      min-height: 44px !important;
+      padding: 12px 18px !important;
+      border-radius: 999px !important;
+      background: linear-gradient(135deg, rgba(148, 163, 184, 0.84), rgba(100, 116, 139, 0.84)) !important;
+      border: 1px solid rgba(203, 213, 225, 0.42) !important;
+      color: #111827 !important;
+      font-size: 12px !important;
+      font-weight: 900 !important;
+      letter-spacing: 0.04em !important;
+      text-transform: uppercase !important;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.26) !important;
+      backdrop-filter: blur(16px) !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      white-space: nowrap !important;
+      opacity: 0.62 !important;
+      transition: opacity 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease !important;
+    }
+
+    .reader-tools-toggle:hover,
+    .reader-tools-toggle:focus-visible,
+    .reader-tools-toggle:active {
+      opacity: 1 !important;
+    }
+
+    .reader-tools-toggle[aria-pressed="true"] {
+      color: #111827 !important;
+      background: linear-gradient(135deg, #fbbf24, #fb923c) !important;
+      border-color: rgba(251, 191, 36, 0.72) !important;
+      box-shadow: 0 18px 42px rgba(249, 115, 22, 0.34), 0 8px 22px rgba(0, 0, 0, 0.32) !important;
+    }
+
+    .reader-tools-island {
+      position: fixed !important;
+      right: max(18px, calc(((100vw - min(var(--article-width, 980px), calc(100vw - 20px))) / 2) + 8px)) !important;
+      bottom: 18px !important;
+      z-index: 70 !important;
+    }
+
+    body.paragraph-tools-hidden #leftList .original-control-row {
+      display: none !important;
+    }
+
+    body.paragraph-tools-hidden #leftList .para-card {
+      padding: 0 0 0 !important;
+    }
+
+    body.paragraph-tools-hidden #leftList .para-card + .para-card {
+      padding-top: 0 !important;
+      margin-top: -6px !important;
+    }
+
+    .draw-tools {
+      left: 50% !important;
+      right: auto !important;
+      bottom: 76px !important;
+      transform: translateX(-50%) !important;
+      z-index: 205 !important;
+      max-width: min(560px, calc(100vw - 24px)) !important;
+      justify-content: center !important;
+      flex-wrap: wrap !important;
+      background: rgba(24, 18, 14, 0.94) !important;
+      border-color: rgba(251, 191, 36, 0.44) !important;
+      box-shadow: 0 14px 30px rgba(20, 15, 11, 0.24) !important;
+    }
+
+    #toolModeLabel {
+      min-width: 0 !important;
+      white-space: normal !important;
+      text-align: center !important;
+    }
+
+    @media (max-width: 720px) {
+      body {
+        padding: 8px 8px 86px;
+      }
+
+      body::before {
+        inset: 8px;
+        height: calc(100vh - 16px);
+      }
+
+      header,
+      main {
+        width: calc(100vw - 16px);
+      }
+
+      header {
+        top: 8px;
+        padding: 16px !important;
+      }
+
+      main {
+        padding: 0 18px 30px !important;
+      }
+
+      .topbar {
+        grid-template-columns: 1fr !important;
+        gap: 10px !important;
+      }
+
+      header .actions {
+        justify-content: flex-start !important;
+        gap: 12px !important;
+      }
+
+      .reader-tools-island {
+        right: 8px !important;
+        bottom: 58px !important;
+      }
+
+      .draw-tools {
+        bottom: 110px !important;
+        width: calc(100vw - 16px) !important;
+      }
+
+      .pane-head,
+      .pane.reading-pane .pane-head {
+        align-items: flex-start !important;
+        flex-direction: column;
+        gap: 6px;
+      }
+    }
 </style>
 </head>
 <body>
-  <div id="demoBanner" style="
-    position:fixed;bottom:0;left:0;right:0;z-index:9999;
-    background:linear-gradient(90deg,#f97316,#fb923c);
-    color:#111827;font-size:12px;font-weight:900;letter-spacing:0.06em;
-    text-align:center;padding:7px 16px;
-    box-shadow:0 -4px 18px rgba(249,115,22,0.35);
-    pointer-events:none;
-  ">⚡ DEMO MODE — Pre-loaded with sample article &amp; AI notes to showcase functionality</div>
   <header>
     <div class="topbar">
       <div class="brand">
-        <h1>Prado's Reading Tools <span style='font-size:0.52em;font-weight:700;color:#fb923c;letter-spacing:0.04em;vertical-align:middle;background:rgba(251,146,60,0.15);border:1px solid rgba(251,146,60,0.35);border-radius:6px;padding:2px 8px;'>DEMO</span></h1>
+        <h1>Prado's Reading Tools</h1>
       </div>
       <div class="actions">
         <div class="appearance-dropdown-wrap" id="inputDropdownWrap">
@@ -4189,9 +4694,20 @@
 
         <!-- LEFT: Paste area -->
         <div class="article-modal-left">
-          <div class="article-modal-section-label">Paste your article</div>
+          <div class="article-modal-section-label">Paste your article or import a file</div>
+          <div class="import-btn-row">
+            <label class="import-btn" title="Import PDF">
+              📄 PDF
+              <input type="file" id="importPdfInput" accept=".pdf" style="display:none">
+            </label>
+            <label class="import-btn" title="Import EPUB">
+              📖 EPUB
+              <input type="file" id="importEpubInput" accept=".epub" style="display:none">
+            </label>
+            <span id="importStatus" class="import-status"></span>
+          </div>
           <div id="articleRichInput" class="article-rich-input" contenteditable="true" role="textbox" aria-multiline="true" spellcheck="false"
-            data-placeholder="Paste article text here (Ctrl+V). Images copied from webpages will be embedded automatically."></div>
+            data-placeholder="Paste article text here (Ctrl+V), or import a PDF/EPUB above."></div>
           <textarea id="articleInput" aria-hidden="true" tabindex="-1" style="display:none"></textarea>
           <div class="article-modal-actions-row">
             <button class="modal-secondary" id="sampleBtn" type="button">Load Sample</button>
@@ -4496,6 +5012,7 @@
       <span class="reader-control-value" id="articleWidthValue">980px</span>
     </label>
   </div>
+  <button class="reader-tools-toggle reader-tools-island" id="paragraphToolsToggle" type="button" aria-pressed="false">Show Tools</button>
 
   <!-- Reading progress bar -->
   <div id="readingProgressBar" style="
@@ -4632,6 +5149,7 @@
       textSizeValue: document.getElementById('textSizeValue'),
       articleWidthSlider: document.getElementById('articleWidthSlider'),
       articleWidthValue: document.getElementById('articleWidthValue'),
+      paragraphToolsToggle: document.getElementById('paragraphToolsToggle'),
       alignBtn: document.getElementById('alignBtn'),
       undoParagraphBtn: document.getElementById('undoParagraphBtn'),
       voiceSelect: document.getElementById('voiceSelect'),
@@ -5004,8 +5522,18 @@
       localStorage.setItem('pas_article_width', String(safeWidth));
     }
 
+    function applyParagraphToolsVisibility(showTools) {
+      document.body.classList.toggle('paragraph-tools-hidden', !showTools);
+      if (els.paragraphToolsToggle) {
+        els.paragraphToolsToggle.setAttribute('aria-pressed', showTools ? 'true' : 'false');
+        els.paragraphToolsToggle.textContent = showTools ? 'Hide Tools' : 'Show Tools';
+      }
+      localStorage.setItem('pas_paragraph_tools_visible', showTools ? '1' : '0');
+    }
+
     applyTextSize(localStorage.getItem('pas_reader_text_size') || 18);
     applyArticleWidth(localStorage.getItem('pas_article_width') || 980);
+    applyParagraphToolsVisibility(localStorage.getItem('pas_paragraph_tools_visible') === '1');
     state.activeFolderId = state.library.selectedFolderId || (state.library.folders[0] && state.library.folders[0].id) || 'default';
 
     const drawState = {
@@ -5236,8 +5764,8 @@
       const canvas = els.drawCanvas;
       if (!canvas) return;
       const dpr = window.devicePixelRatio || 1;
-      const width  = document.documentElement.scrollWidth;
-      const height = document.documentElement.scrollHeight;
+      const width = window.innerWidth;
+      const height = window.innerHeight;
       let oldImage = null;
 
       if (preserve && canvas.width && canvas.height) {
@@ -5247,17 +5775,17 @@
         oldImage.getContext('2d').drawImage(canvas, 0, 0);
       }
 
-      canvas.style.width  = width  + 'px';
+      canvas.style.width = width + 'px';
       canvas.style.height = height + 'px';
-      canvas.width  = Math.floor(width  * dpr);
+      canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
 
       const ctx = canvas.getContext('2d');
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.lineCap    = 'round';
-      ctx.lineJoin   = 'round';
-      ctx.lineWidth  = parseFloat(document.getElementById('penSizeSlider')?.value || '3.5');
-      ctx.strokeStyle = document.querySelector('#drawSwatches .palette-swatch.active')?.dataset.color || '#fbbf24';
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = parseFloat(document.getElementById('penSizeSlider')?.value || '3.5');
+      ctx.strokeStyle = document.querySelector('#penColors .palette-swatch.active')?.dataset.color || '#fbbf24';
       drawState.ctx = ctx;
 
       if (oldImage) {
@@ -5285,7 +5813,7 @@
     }
 
     function getDrawPoint(event) {
-      return { x: event.pageX, y: event.pageY };
+      return { x: event.clientX, y: event.clientY };
     }
 
     function saveInkSnapshot() {
@@ -5351,9 +5879,6 @@
       const ICONS = { pen: '✒️', highlight: '🖍️', hand: '🖐️' };
       const LABELS = { pen: 'Pen', highlight: 'Highlight', hand: 'Hand' };
       let activeMode = null; // null = all off
-
-      // Default to hand mode on load
-      setTimeout(() => setMode('hand'), 0);
 
       // updateColorPanel removed: color panel is now inside the draw dropdown
 
@@ -6434,7 +6959,6 @@
       if (state.activePage === 'highlights') renderHighlightedTextPage();
 
       scheduleAlignHeights();
-      if (drawState.enabled) setTimeout(() => sizeDrawingCanvas(true), 0);
     }
 
     function alignHeights() {
@@ -6723,7 +7247,7 @@
     els.printTopBtn?.addEventListener('click', () => window.print());
     els.sampleBtn.addEventListener('click', () => { setArticleEditorContent(SAMPLE, false); setTimeout(buildParaPreview, 0); });
 
-        els.clearArticleTextBtn.addEventListener('click', () => {
+    els.clearArticleTextBtn.addEventListener('click', () => {
       setArticleEditorContent('', true);
       setTimeout(buildParaPreview, 0);
       els.articleRichInput?.focus();
@@ -6985,6 +7509,10 @@
     });
     els.textSizeSlider?.addEventListener('input', e => applyTextSize(e.target.value));
     els.articleWidthSlider?.addEventListener('input', e => applyArticleWidth(e.target.value));
+    els.paragraphToolsToggle?.addEventListener('click', () => {
+      const currentlyShown = !document.body.classList.contains('paragraph-tools-hidden');
+      applyParagraphToolsVisibility(!currentlyShown);
+    });
     els.alignBtn.addEventListener('click', alignHeights);
     els.undoParagraphBtn?.addEventListener('click', () => window.undoRemoveParagraph());
     els.printBtn?.addEventListener('click', () => window.print());
@@ -7028,47 +7556,9 @@
     // ── Auto-restore draft on page load ─────────────────────────────────────
     (function autoRestoreDraft() {
       try {
-        // Demo mode: always boot with pre-loaded content regardless of localStorage
-        const IS_DEMO = true;
-        const raw = IS_DEMO ? null : localStorage.getItem('pas_draft');
-        const payload = raw ? JSON.parse(raw) : null;
-        if (IS_DEMO || !payload) {
-          // Load demo article
-          const demoParagraphs = [
-  "<p>The Great Rewiring: How Smartphones Reshaped the Teenage Brain</p><p>By Dr. Mara Okonkwo — Journal of Developmental Psychology, May 2026</p>",
-  "<p>In 2012, something changed. Across the United States, Canada, the United Kingdom, and Australia, indicators of adolescent mental health that had been broadly stable for decades suddenly lurched in the same direction at the same time. Rates of anxiety, depression, and self-harm among teenagers — especially girls — began climbing sharply. Researchers have spent more than a decade arguing about why.</p>",
-  "<p>The most compelling explanation, advanced most forcefully by social psychologist Jonathan Haidt and his colleagues, centres on smartphones and social media. The argument is not simply that screens are distracting or that teenagers spend too much time on them. The argument is structural: the smartphone moved adolescent social life onto platforms designed by engineers to maximise engagement, and those platforms turned out to be poorly suited to the developmental needs of children.</p>",
-  "<p>Before the smartphone, the social world of a 14-year-old was bounded by geography and daylight. Conflicts ended when school did. Status hierarchies were legible but contained. The smartphone abolished those limits. Social comparison became continuous, public, and quantified — visible in follower counts, like tallies, and the conspicuous documentation of parties one was not invited to.</p>",
-  "<p>Critics of this thesis point out that correlation is not causation. Screen time rose across the developed world at the same moment for reasons unrelated to mental health, and a dozen other variables — economic anxiety, academic pressure, climate grief — were also rising. Several large-scale studies have found only small, statistically weak associations between social media use and wellbeing when researchers control for pre-existing conditions.</p>",
-  "<p>But Haidt and his co-author Jean Twenge argue that the critics are using the wrong methods. Studies that aggregate all screen time — gaming, video calls, passive scrolling — wash out the effects. When researchers isolate social media use, particularly among girls, the associations strengthen considerably. A girl who spends more than three hours a day on social platforms is two to three times more likely to report clinical levels of depression than one who uses them for less than an hour.</p>",
-  "<p>The policy response has been halting and inconsistent. Several states have banned smartphones in schools. Australia passed legislation in 2024 prohibiting under-16s from creating social media accounts — a law widely praised and widely doubted in equal measure. Meta, TikTok, and Snapchat have introduced optional time limits and parental controls, though most researchers regard these as inadequate.</p>",
-  "<p>What seems clear, even to sceptics, is that the current arrangement — in which trillion-dollar companies conduct psychological experiments on minors using techniques refined from the slot-machine literature — deserves far more regulatory scrutiny than it has received. Whether smartphones caused the mental health crisis or merely accelerated trends already in motion, the answer should not change that conclusion.</p>"
-];
-          const demoSummaries  = [
-  "",
-  "Key claim: adolescent mental health indicators declined sharply and simultaneously across multiple countries starting in 2012 — the timing is the puzzle researchers are trying to solve.",
-  "Haidt's structural argument: the problem isn't screen time in the abstract, it's that smartphones moved social life onto engagement-optimised platforms poorly matched to adolescent development.",
-  "Strong image: pre-smartphone social life was bounded by geography and daylight. Smartphones abolished those limits, making social comparison continuous, public, and quantified.",
-  "The counter-argument: correlation isn't causation, and multiple confounding variables rose simultaneously. Several large studies find only weak associations when pre-existing conditions are controlled.",
-  "Haidt's rebuttal: aggregating all screen time dilutes the effect. Isolating social media use — especially among girls — produces much stronger associations: 2–3× elevated depression risk above 3 hrs/day.",
-  "Policy so far: school bans, Australia's under-16 account prohibition, platform time limits. Researchers broadly view current responses as inadequate.",
-  "Closing argument: regardless of causation debate, trillion-dollar companies running psychological experiments on minors using slot-machine techniques deserve far more regulatory scrutiny."
-];
-          const demoHighlights = [
-  {"id":"h_demo_1","index":1,"target":"article","text":"indicators of adolescent mental health that had been broadly stable for decades suddenly lurched in the same direction at the same time","createdAt":1717000001000},
-  {"id":"h_demo_2","index":3,"target":"article","text":"Social comparison became continuous, public, and quantified","createdAt":1717000002000},
-  {"id":"h_demo_3","index":5,"target":"article","text":"A girl who spends more than three hours a day on social platforms is two to three times more likely to report clinical levels of depression","createdAt":1717000003000},
-  {"id":"h_demo_4","index":7,"target":"article","text":"trillion-dollar companies conduct psychological experiments on minors using techniques refined from the slot-machine literature","createdAt":1717000004000}
-];
-          state.paragraphs     = demoParagraphs;
-          state.summaries      = demoSummaries;
-          state.summarySources = demoParagraphs.map(() => 'local');
-          state.promptModes    = demoParagraphs.map(() => 'universal');
-          state.highlights     = demoHighlights;
-          syncPromptNameLabels();
-          if (!IS_DEMO && !raw) return;
-          if (IS_DEMO) return;
-        }
+        const raw = localStorage.getItem('pas_draft');
+        if (!raw) return;
+        const payload = JSON.parse(raw);
         if (!payload) return;
         if (payload.article) setArticleEditorContent(payload.article, payload.articleIsRich !== false);
         if (payload.prompt)               els.promptBox.value               = payload.prompt;
@@ -7112,8 +7602,10 @@
       scheduleAlignHeights();
       sizeDrawingCanvas(true);
     });
+    window.addEventListener('scroll', () => {
+      if (drawState.enabled) sizeDrawingCanvas(true);
+    }, { passive: true });
     render();
-    setTimeout(() => sizeDrawingCanvas(false), 100);
     if (window.location.hash === '#files') setLibraryPage(true, false);
     else if (window.location.hash === '#highlighted-text') setHighlightedPage(true, false);
 
@@ -7599,6 +8091,242 @@
         if (!href || href.startsWith('#') || href.startsWith('javascript:')) return;
         e.preventDefault();
         openLinkViewer(href);
+      });
+    })();
+
+    // ── PDF & EPUB Import ─────────────────────────────────────────────────────
+    (function() {
+      const status = document.getElementById('importStatus');
+
+      function setStatus(msg, color) {
+        if (!status) return;
+        status.textContent = msg;
+        status.style.color = color || '#38bdf8';
+      }
+
+      function setRichContent(text) {
+        if (!els.articleRichInput) return;
+        // Convert plain text to paragraphs
+        const paras = text.split(/\n{2,}/).map(p => p.trim()).filter(p => p.length > 0);
+        els.articleRichInput.innerHTML = paras.map(p =>
+          `<p>${escapeHtml(p.replace(/\n/g, ' '))}</p>`
+        ).join('');
+        if (els.articleInput) els.articleInput.value = els.articleRichInput.innerHTML;
+        setTimeout(buildParaPreview, 300);
+      }
+
+      // ── PDF import via PDF.js ──────────────────────────────────────────────
+      async function importPdf(file) {
+        setStatus('Loading PDF.js…');
+        if (!window.pdfjsLib) {
+          await new Promise((resolve, reject) => {
+            const s = document.createElement('script');
+            s.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+            s.onload = resolve; s.onerror = reject;
+            document.head.appendChild(s);
+          });
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+            'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        }
+
+        setStatus('Reading PDF…');
+        const arrayBuffer = await file.arrayBuffer();
+        const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+        const allParagraphs = [];
+
+        for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+          setStatus(`Extracting page ${pageNum} / ${pdf.numPages}…`);
+          const page = await pdf.getPage(pageNum);
+          const content = await page.getTextContent({ includeMarkedContent: false });
+          const items = content.items.filter(item => item.str && item.str.trim());
+
+          if (!items.length) continue;
+
+          // Group items into lines using Y position (transform[5])
+          // Items with same/similar Y are on the same line
+          const lines = [];
+          let currentLine = null;
+
+          // Sort top-to-bottom (higher Y = higher on page in PDF coords, so sort descending)
+          const sorted = [...items].sort((a, b) => {
+            const yDiff = b.transform[5] - a.transform[5];
+            if (Math.abs(yDiff) > 2) return yDiff;
+            return a.transform[4] - b.transform[4]; // same line: sort left-to-right
+          });
+
+          for (const item of sorted) {
+            const y = Math.round(item.transform[5]);
+            const fontSize = Math.abs(item.transform[3]) || item.height || 12;
+
+            if (!currentLine || Math.abs(currentLine.y - y) > fontSize * 0.6) {
+              currentLine = { y, fontSize, parts: [], str: '' };
+              lines.push(currentLine);
+            }
+            currentLine.parts.push(item.str);
+          }
+
+          // Join each line's parts
+          for (const line of lines) {
+            line.str = line.parts.join('').trim();
+          }
+
+          // Detect paragraph breaks:
+          // A gap > 1.5x the normal line spacing = new paragraph
+          // Also detect headers (larger font size)
+          const validLines = lines.filter(l => l.str.length > 0);
+          if (!validLines.length) continue;
+
+          // Calculate median line height
+          const gaps = [];
+          for (let i = 1; i < validLines.length; i++) {
+            gaps.push(Math.abs(validLines[i - 1].y - validLines[i].y));
+          }
+          gaps.sort((a, b) => a - b);
+          const medianGap = gaps[Math.floor(gaps.length / 2)] || 14;
+          const paraGapThreshold = medianGap * 1.6;
+
+          let currentPara = [];
+          for (let i = 0; i < validLines.length; i++) {
+            const line = validLines[i];
+            const prevLine = validLines[i - 1];
+
+            // Detect if this starts a new paragraph
+            let isNewPara = false;
+            if (prevLine) {
+              const gap = Math.abs(prevLine.y - line.y);
+              // Large gap = paragraph break
+              if (gap > paraGapThreshold) isNewPara = true;
+              // Previous line ends with sentence-ending punctuation = likely new para
+              if (/[.!?]["']?\s*$/.test(prevLine.str) && gap > medianGap * 1.1) isNewPara = true;
+            }
+
+            if (isNewPara && currentPara.length) {
+              const paraText = currentPara.join(' ').trim();
+              if (paraText.split(/\s+/).length >= 4) allParagraphs.push(paraText);
+              currentPara = [];
+            }
+
+            // Merge hyphenated line breaks
+            const str = line.str;
+            if (currentPara.length && str) {
+              const prev = currentPara[currentPara.length - 1];
+              if (prev.endsWith('-')) {
+                currentPara[currentPara.length - 1] = prev.slice(0, -1) + str;
+              } else {
+                currentPara.push(str);
+              }
+            } else if (str) {
+              currentPara.push(str);
+            }
+          }
+
+          // Flush last paragraph
+          if (currentPara.length) {
+            const paraText = currentPara.join(' ').trim();
+            if (paraText.split(/\s+/).length >= 4) allParagraphs.push(paraText);
+          }
+        }
+
+        // Set content as paragraphs directly
+        if (!els.articleRichInput) return;
+        els.articleRichInput.innerHTML = allParagraphs
+          .map(p => `<p>${escapeHtml(p)}</p>`)
+          .join('');
+        if (els.articleInput) els.articleInput.value = els.articleRichInput.innerHTML;
+        setTimeout(buildParaPreview, 300);
+        setStatus(`✓ ${pdf.numPages} pages → ${allParagraphs.length} paragraphs from "${file.name}"`, '#4ade80');
+      }
+
+      // ── EPUB import via JSZip + DOM parsing ────────────────────────────────
+      async function importEpub(file) {
+        setStatus('Loading JSZip…');
+        if (!window.JSZip) {
+          await new Promise((resolve, reject) => {
+            const s = document.createElement('script');
+            s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
+            s.onload = resolve;
+            s.onerror = reject;
+            document.head.appendChild(s);
+          });
+        }
+
+        setStatus('Unzipping EPUB…');
+        const arrayBuffer = await file.arrayBuffer();
+        const zip = await JSZip.loadAsync(arrayBuffer);
+
+        // Find all HTML/XHTML content files
+        const contentFiles = [];
+        zip.forEach((path, zipEntry) => {
+          if (/\.(html|xhtml|htm)$/i.test(path) && !zipEntry.dir) {
+            contentFiles.push({ path, zipEntry });
+          }
+        });
+
+        // Try to find spine order from content.opf
+        let orderedFiles = contentFiles;
+        const opfEntry = Object.values(zip.files).find(f => f.name.endsWith('.opf'));
+        if (opfEntry) {
+          const opfText = await opfEntry.async('string');
+          const parser = new DOMParser();
+          const opfDoc = parser.parseFromString(opfText, 'application/xml');
+          const spineItems = Array.from(opfDoc.querySelectorAll('spine itemref'));
+          const manifest = {};
+          opfDoc.querySelectorAll('manifest item').forEach(item => {
+            manifest[item.getAttribute('id')] = item.getAttribute('href');
+          });
+          if (spineItems.length) {
+            const spineHrefs = spineItems.map(item => manifest[item.getAttribute('idref')]).filter(Boolean);
+            const opfDir = opfEntry.name.includes('/') ? opfEntry.name.split('/').slice(0, -1).join('/') + '/' : '';
+            orderedFiles = spineHrefs
+              .map(href => {
+                const fullPath = opfDir + href;
+                const found = contentFiles.find(f => f.path === fullPath || f.path.endsWith(href));
+                return found;
+              })
+              .filter(Boolean);
+            if (!orderedFiles.length) orderedFiles = contentFiles;
+          }
+        }
+
+        let fullText = '';
+        for (let i = 0; i < orderedFiles.length; i++) {
+          setStatus(`Extracting chapter ${i + 1} / ${orderedFiles.length}…`);
+          const html = await orderedFiles[i].zipEntry.async('string');
+          const parser = new DOMParser();
+          const doc = parser.parseFromString(html, 'text/html');
+          doc.querySelectorAll('nav, script, style, head').forEach(el => el.remove());
+          // Extract paragraph-by-paragraph preserving structure
+          const blocks = doc.querySelectorAll('p, h1, h2, h3, h4, div, li');
+          if (blocks.length) {
+            blocks.forEach(block => {
+              const text = (block.innerText || block.textContent || '').trim();
+              if (text.length > 20) fullText += text + '\n\n';
+            });
+          } else {
+            const bodyText = doc.body ? (doc.body.innerText || doc.body.textContent) : '';
+            if (bodyText.trim()) fullText += bodyText.trim() + '\n\n';
+          }
+        }
+
+        setRichContent(fullText.trim());
+        setStatus(`✓ ${orderedFiles.length} chapters imported from "${file.name}"`, '#4ade80');
+      }
+
+      // Wire up inputs
+      document.getElementById('importPdfInput')?.addEventListener('change', async e => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        e.target.value = '';
+        try { await importPdf(file); }
+        catch (err) { setStatus('⚠ PDF import failed: ' + err.message, '#f87171'); }
+      });
+
+      document.getElementById('importEpubInput')?.addEventListener('change', async e => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        e.target.value = '';
+        try { await importEpub(file); }
+        catch (err) { setStatus('⚠ EPUB import failed: ' + err.message, '#f87171'); }
       });
     })();
 
